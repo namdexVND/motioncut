@@ -1,9 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/admin/keys", "destination": "/chatbot/client/keys.html" }
-  ],
-  "headers": [
-    { "source": "/admin/keys", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] },
-    { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
-  ]
-}
