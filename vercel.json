@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/chatbot/asset.js": { "includeFiles": "api/chatbot/_client/**" }
+  },
+  "rewrites": [
+    { "source": "/admin/keys", "destination": "/api/chatbot/asset?f=keys.html" },
+    { "source": "/chatbot/widget.js", "destination": "/api/chatbot/asset?f=widget.js" },
+    { "source": "/chatbot/keys.js", "destination": "/api/chatbot/asset?f=keys.js" }
+  ],
+  "headers": [
+    { "source": "/api/chatbot", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/api/chatbot/keys", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ]
+}
