@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Quản lý key chatbot</title>
+<style>
+:root{--g:#10b981;--bd:#e3e7ec;--tx:#14171c;--mu:#6b7280;--bg:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:20px;margin:6px 0 14px}h2{font-size:16px;margin:22px 0 8px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+input,textarea{width:100%;border:1.5px solid var(--bd);border-radius:10px;padding:9px 11px;font:inherit;margin:4px 0 10px}
+textarea{min-height:80px;resize:vertical}label{font-weight:700;font-size:13px}
+button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--g);color:#fff}
+button.g{background:#eef1f4;color:var(--tx)}button.d{background:#fff;color:#d92d20;border:1.5px solid #f3c6c2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{flex:1}.mu{color:var(--mu);font-size:13px}
+.k{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.tag{display:inline-block;background:#e9fbf4;color:#067647;border-radius:999px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0}
+.off{opacity:.55}.msg{padding:12px;border-radius:10px;background:#fef3f2;color:#d92d20;font-weight:600}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Quản lý key chatbot</h1>
+<div id="status" class="card mu">Đang kiểm tra quyền truy cập...</div>
+
+<div id="login" class="card" hidden>
+  <b>Đăng nhập tài khoản admin</b>
+  <label>Email<input id="em" type="email" autocomplete="username"></label>
+  <label>Mật khẩu<input id="pw" type="password" autocomplete="current-password"></label>
+  <div class="row"><button id="goLogin">Đăng nhập</button><button id="goGoogle" class="g">Đăng nhập Google</button></div>
+</div>
+
+<div id="denied" class="msg" hidden>Bạn không có quyền admin nên không thể xem trang này.</div>
+
+<div id="app" hidden>
+  <div class="row mu"><span id="me"></span><span class="sp"></span><button id="out" class="g">Đăng xuất</button></div>
+  <h2>Gemini API key</h2>
+  <div class="card">
+    <input id="akId" type="hidden">
+    <label>Tên gợi nhớ<input id="akLabel" placeholder="Key chính"></label>
+    <label>API key (lấy tại aistudio.google.com/apikey)<input id="akKey" type="password" autocomplete="off" placeholder="AQ.Ab8... (để trống khi sửa nếu không đổi key)"></label>
+    <label class="row"><input id="akEn" type="checkbox" checked style="width:auto;margin:0"> Đang bật</label>
+    <div class="row" style="margin-top:10px"><button id="akSave">Lưu key</button><button id="akCancel" class="g" hidden>Huỷ sửa</button><span id="akMsg" class="mu"></span></div>
+    <div id="akList" style="margin-top:12px"></div>
+    <label style="display:block;margin-top:8px">Model Gemini (để trống = gemini-3.5-flash-lite)<input id="model" placeholder="gemini-3.5-flash-lite"></label>
+    <button id="modelSave" class="g">Lưu model</button>
+    <label style="display:block;margin-top:12px">Model cho AI Edit (dựng video, nhận ảnh/file — nên dùng model mạnh hơn; để trống = dùng model ở trên)<input id="editModel" placeholder="(để trống = model chung)"></label>
+    <button id="editModelSave" class="g">Lưu model AI Edit</button>
+  </div>
+  <h2>Chống spam &amp; hạn mức</h2>
+  <div class="card">
+    <div class="mu">Mỗi key chỉ được dùng tối đa "Key / phút"; key gặp lỗi 429 sẽ tự nghỉ (60s → 2p → 4p … tối đa 1h) rồi tự hồi. Đặt "Key / phút" thấp hơn hạn mức thật của Google.</div>
+    <div id="limForm" class="row" style="margin-top:8px"></div>
+    <div class="row"><button id="limSave">Lưu giới hạn</button><span id="limMsg" class="mu"></span></div>
+  </div>
+  <h2 id="formTitle">Thêm key mới</h2>
+  <div class="card">
+    <input id="id" type="hidden">
+    <label>Từ khoá (cách nhau bằng dấu phẩy)<input id="kw" placeholder="xuất video, export, render"></label>
+    <label>Câu hỏi mẫu (tuỳ chọn)<input id="qs" placeholder="Xuất video như thế nào?"></label>
+    <label>Câu trả lời<textarea id="an"></textarea></label>
+    <label class="row"><input id="en" type="checkbox" checked style="width:auto;margin:0"> Đang bật</label>
+    <div class="row" style="margin-top:10px"><button id="save">Lưu</button><button id="cancel" class="g" hidden>Huỷ sửa</button><span id="saveMsg" class="mu"></span></div>
+  </div>
+  <h2>Danh sách key (<span id="cnt">0</span>)</h2><div id="list"></div>
+  <h2>Câu hỏi chưa trả lời được</h2><div id="un"></div>
+</div>
+</main>
+<script type="module" src="/chatbot/keys.js"></script>
+</body></html>
